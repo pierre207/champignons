@@ -289,3 +289,44 @@ h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.1; }
 .scan-apercu { width: 100%; max-height: 280px; object-fit: cover; border-radius: 6px; background: #2c3631; }
 .scan-titre { margin: 8px 16px 6px; font-weight: 500; }
 .scan-vu { padding: 12px 16px 0; }
+
+/* Freemium (mode démo) */
+.h1-page { margin: 0; font-size: 24px; }
+.quota { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--accent-text); border: 1px solid var(--accent); background: #18201cee; padding: 5px 9px; border-radius: 12px; white-space: nowrap; }
+.quota-off { color: var(--muted); border-color: var(--line); }
+.quota-btn { cursor: pointer; font-weight: 600; min-height: 30px; }
+.map-wrap .map-top { flex-wrap: wrap; }
+.free-barre { flex: 1 0 100%; display: flex; justify-content: space-between; gap: 8px; }
+.pw-fond { position: fixed; inset: 0; z-index: 50; background: #0a0d0cb8; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.pw { width: 100%; max-width: 448px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.pw-haut { display: flex; justify-content: space-between; align-items: center; margin: -8px 0 -8px; }
+.pw h2 { margin: 0; font-size: 22px; line-height: 1.25; }
+.pw-texte { margin: 0; font-size: 14px; line-height: 1.45; color: #c9d1cc; }
+.pw-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.pw-liste li { display: flex; gap: 10px; align-items: flex-start; }
+.pw-prix { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #c9d1cc; }
+.pw-prix strong { font-size: 20px; color: var(--text); }
+.pw-prix small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.pw-plus-tard { background: transparent; border: 0; color: var(--muted); font: inherit; font-size: 13px; padding: 8px; cursor: pointer; text-decoration: underline; }
+.form-compte label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c9d1cc; }
+.form-compte input[type=email], .form-compte input[type=text], .form-compte input[type=password] { height: 44px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; padding: 0 12px; }
+.form-compte .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-compte .case { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.form-compte .case input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--accent); }
+.carte-profil { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.b-premium { background: var(--accent); }
+.b-gratuit { background: var(--muted); }
+.offre { background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.offre-prix { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.offre-prix small { font-size: 14px; font-weight: 500; color: var(--muted); }
+.comparatif { width: 100%; border-collapse: collapse; font-size: 13px; }
+.comparatif th, .comparatif td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.comparatif thead th { color: var(--muted); font-size: 12px; width: 92px; }
+.comparatif thead th:first-child { width: auto; }
+.comparatif .col-premium { color: var(--accent); font-weight: 600; }
+.limite { padding: 8px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+.limite h2 { margin: 6px 0 0; font-size: 21px; }
+.limite-rond { width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--line); border-top-color: var(--accent); border-right-color: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.limite-rond span { font-family: var(--mono); font-size: 24px; }
+.limite-rond small { font-size: 12px; color: var(--muted); }
+.map-wrap.libre .maplibregl-ctrl-top-right { top: 100px; }

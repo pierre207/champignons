@@ -5,6 +5,8 @@ import type { Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import Shell from "@/components/Shell";
 import RechercheLieu from "@/components/RechercheLieu";
+import { Paywall, type Raison } from "@/components/Freemium";
+import { RAYON_KM, delai, quota, useDemo, utiliser } from "@/lib/demo";
 import { especes } from "@/data";
 import { CARTE, GROUPES, HORS_FORET, PLUIE7, POIDS_NOTES, SOL_H, TEMP } from "@/data/carte";
 import { PALIERS, classeEn, detailEn, dessiner, grilleMeteo, indice, type Forets, type Grille, type Meteo, type Mode } from "@/lib/pousse";
@@ -99,6 +101,13 @@ export default function Carte() {
   const grilles = useRef(new Map<string, { e: (typeof especes)[number]; p: (typeof CARTE)[string]; g: Grille }[]>());
   const [pret, setPret] = useState(false);
 
+  // Mode freemium simulé (après le code d'accès) : carte limitée autour de la position, recherches comptées
+  const d = useDemo();
+  const limite = !!d?.demo && !d.premium;
+  const [paywall, setPaywall] = useState<Raison | null>(null);
+  const [zone, setZone] = useState<{ lon: number; lat: number } | null>(null);
+  const [, setTic] = useState(0);
+
   // Paramètres d'URL et préférence de rendu
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("id");
@@ -128,7 +137,7 @@ export default function Carte() {
         navigator.geolocation?.getCurrentPosition(
           ({ coords: { longitude: lon, latitude: lat } }) => {
             const [x0, y0, x1, y1] = FRANCE;
-            if (!annule && lon >= x0 && lon <= x1 && lat >= y0 && lat <= y1) map!.jumpTo({ center: [lon, lat], zoom: 11 });
+            if (!annule && lon >= x0 && lon <= x1 && lat >= y0 && lat <= y1) { map!.jumpTo({ center: [lon, lat], zoom: 11 }); setZone((z) => z ?? { lon, lat }); }
           },
           () => { /* refus ou position indisponible */ },
           { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
@@ -144,6 +153,26 @@ export default function Carte() {
     });
     return () => { annule = true; map?.remove(); carte.current = null; };
   }, []);
+
+  // Freemium : la carte ne sort pas d'un carré de RAYON_KM autour de la position (ou du lieu cherché)
+  useEffect(() => {
+    const map = carte.current;
+    if (!map || !pret) return;
+    if (!limite) { map.setMaxBounds(null); map.setMinZoom(5); return; }
+    const c = zone ?? { lon: 7.35, lat: 48.15 };
+    const dLat = RAYON_KM / 111, dLon = RAYON_KM / (111 * Math.cos((c.lat * Math.PI) / 180));
+    map.setMaxBounds(null);
+    map.jumpTo({ center: [c.lon, c.lat], zoom: Math.max(map.getZoom(), 11) });
+    map.setMaxBounds([[c.lon - dLon, c.lat - dLat], [c.lon + dLon, c.lat + dLat]]);
+  }, [limite, zone, pret]);
+
+  // Rafraîchit le délai affiché avant la prochaine recherche
+  useEffect(() => {
+    if (!limite) return;
+    const t = setInterval(() => setTic((n) => n + 1), 60_000);
+    return () => clearInterval(t);
+  }, [limite]);
+  const qr = limite ? quota("recherche") : null;
 
   // Départements visibles
   useEffect(() => {
@@ -287,7 +316,7 @@ export default function Carte() {
 
   return (
     <Shell tab="carte">
-      <div className="map-wrap">
+      <div className={`map-wrap${qr ? " libre" : ""}`}>
         <div ref={boite} className="map-gl" aria-label="Carte des zones favorables" role="region" />
         <div className="viseur" aria-hidden="true" />
 
@@ -297,8 +326,23 @@ export default function Carte() {
           </select>
           <RechercheLieu
             zone={FRANCE}
-            onChoix={(l) => carte.current?.flyTo({ center: [l.lon, l.lat], zoom: l.commune ? 11.5 : 13.5, essential: true })}
+            onChoix={(l) => {
+              if (limite) {
+                const q = quota("recherche");
+                if (q.restant === 0) { setPaywall("recherche"); return; }
+                utiliser("recherche");
+                setZone({ lon: l.lon, lat: l.lat });
+                return;
+              }
+              carte.current?.flyTo({ center: [l.lon, l.lat], zoom: l.commune ? 11.5 : 13.5, essential: true });
+            }}
           />
+          {qr && (
+            <div className="free-barre">
+              <span className="quota">{qr.restant > 0 ? "1 recherche / 6 h" : `Recherche dans ${delai(qr.prochain - Date.now())}`}</span>
+              <button type="button" className="quota quota-btn" onClick={() => setPaywall("zone")}>Carte {RAYON_KM} km · Premium</button>
+            </div>
+          )}
         </div>
 
         <div className="legend">
@@ -408,6 +452,7 @@ export default function Carte() {
         </p>
         <p className="note">Non affichées (espèces de prairies, de jardins ou cultivées) : {horsForet.join(", ")}.</p>
       </section>
+      {paywall && <Paywall raison={paywall} prochain={paywall === "recherche" ? quota("recherche").prochain : undefined} onClose={() => setPaywall(null)} />}
     </Shell>
   );
 }

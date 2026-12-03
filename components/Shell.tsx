@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LienCompte } from "./Freemium";
 
 type Tab = "especes" | "carte" | "scanner" | "quiz";
 
@@ -22,7 +23,7 @@ export default function Shell({ tab, children }: { tab?: Tab; children: ReactNod
         Ne jamais consommer un champignon sur la seule foi de ce site.
       </div>
       {children}
-      <footer className="pied"><a href="/mentions-legales">Mentions légales</a></footer>
+      <footer className="pied"><a href="/mentions-legales">Mentions légales</a><LienCompte /></footer>
       <nav className="tabbar" aria-label="Navigation principale">
         <a href="/" aria-current={tab === "especes" ? "page" : undefined}><IconMush />Espèces</a>
         <a href="/carte" aria-current={tab === "carte" ? "page" : undefined}><IconMap />Carte</a>
