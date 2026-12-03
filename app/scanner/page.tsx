@@ -63,6 +63,10 @@ function rapprocher(r: Reponse): { pistes: Piste[]; memeGenre: Espece[] } {
   return { pistes, memeGenre };
 }
 
+const Coche = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" strokeWidth="2.5" aria-hidden="true" style={{ flex: "none", marginTop: 1 }}><path d="M5 12l5 5L19 7" /></svg>
+);
+
 const IconCam = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
 );
@@ -123,6 +127,31 @@ export default function Scanner() {
       <Shell tab="scanner">
         <div className="head"><h1 style={{ margin: 0, fontSize: 24 }}>Scanner</h1></div>
         {d && <AccesDemo texte="Le scanner est en test. Saisissez le code d'accès pour l'essayer." />}
+      </Shell>
+    );
+  }
+
+  // Scanner réservé aux inscrits (compte gratuit suffisant)
+  if (!d.profil) {
+    return (
+      <Shell tab="scanner">
+        <div className="head"><h1 style={{ margin: 0, fontSize: 24 }}>Scanner</h1></div>
+        <div className="scan">
+          <div className="encart">
+            <span className="encart-icone" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+            </span>
+            <h2>Crée ton compte gratuit pour scanner</h2>
+            <p className="note">Le scanner est réservé aux inscrits. Le compte est gratuit et donne droit à 3 scans par semaine.</p>
+            <ul className="pw-liste">
+              <li><Coche />3 scans photo par semaine</li>
+              <li><Coche />Fiches, quiz et carte autour de toi</li>
+              <li><Coche />30 scans par semaine avec Premium</li>
+            </ul>
+            <a className="btn" href="/compte?retour=scanner">Créer mon compte gratuit</a>
+            <p className="note">Mode démo : la connexion à un compte existant arrivera avec les vrais comptes.</p>
+          </div>
+        </div>
       </Shell>
     );
   }

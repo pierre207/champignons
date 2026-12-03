@@ -9,6 +9,7 @@ export default function Compte() {
   const d = useDemo();
   const [f, setF] = useState({ email: "", prenom: "", nom: "", adresse: "", majeur: false, cgu: false, mdp: "" });
   const [erreur, setErreur] = useState("");
+  const versScanner = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("retour") === "scanner";
   const champ = (k: "email" | "prenom" | "nom" | "adresse" | "mdp") => ({
     value: f[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => { setF({ ...f, [k]: e.target.value }); setErreur(""); },
   });
@@ -43,9 +44,9 @@ export default function Compte() {
   return (
     <Shell>
       <div className="head">
-        <span className="mono">Étape 1 sur 2 · Compte</span>
+        <span className="mono">{versScanner ? "Compte gratuit" : "Étape 1 sur 2 · Compte"}</span>
         <h1 className="h1-page">Crée ton compte</h1>
-        <p className="note">Ensuite, tu choisis ta formule Premium.</p>
+        <p className="note">{versScanner ? "Gratuit, il donne accès au scanner : 3 scans par semaine." : "Ensuite, tu choisis ta formule Premium."}</p>
       </div>
       <form className="scan form-compte" noValidate onSubmit={(e) => {
         e.preventDefault();
@@ -55,7 +56,7 @@ export default function Compte() {
         if (!f.majeur) return setErreur("Le compte est réservé aux personnes de 18 ans ou plus.");
         if (!f.cgu) return setErreur("Il faut accepter les conditions d'utilisation.");
         enregistrerProfil({ email: f.email.trim(), prenom: f.prenom.trim(), nom: f.nom.trim(), adresse: f.adresse.trim() });
-        window.location.href = "/premium";
+        window.location.href = versScanner ? "/scanner" : "/premium";
       }}>
         <label>E-mail<input type="email" autoComplete="email" placeholder="prenom@exemple.fr" {...champ("email")} /></label>
         <div className="deux">

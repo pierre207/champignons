@@ -334,3 +334,6 @@ h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.1; }
 .jour.verrou em { color: var(--faint); }
 .jour.verrou small { color: var(--accent-text); }
 .jour .cadenas { align-items: center; justify-content: center; color: var(--muted); }
+.encart { background: var(--surface); border: 1px solid var(--accent); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.encart h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.encart-icone { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
