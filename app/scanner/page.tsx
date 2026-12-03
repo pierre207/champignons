@@ -133,13 +133,13 @@ export default function Scanner() {
       <Shell tab="scanner">
         <div className="head head-row">
           <h1 style={{ margin: 0, fontSize: 24 }}>Scanner</h1>
-          <span className="quota quota-off">{`${q.max} scans sur ${q.max} · ${d.premium ? "24 h" : "36 h"}`}</span>
+          <span className="quota quota-off">{`${q.max} scans sur ${q.max} · 7 jours`}</span>
         </div>
         <div className="limite">
           <div className="limite-rond"><span>{delai(q.prochain - Date.now())}</span><small>avant le prochain scan</small></div>
-          <h2>{d.premium ? "Tes 30 scans du jour sont utilisés" : "Tes 3 scans gratuits sont utilisés"}</h2>
-          <p className="note">Ils reviennent {d.premium ? "24" : "36"} h après le premier scan. En attendant, les fiches restent ouvertes.</p>
-          {!d.premium && <a className="btn" href="/premium">30 scans par jour avec Premium</a>}
+          <h2>{d.premium ? "Tes 30 scans de la semaine sont utilisés" : "Tes 3 scans gratuits sont utilisés"}</h2>
+          <p className="note">Ils reviennent 7 jours après le premier scan. En attendant, les fiches restent ouvertes.</p>
+          {!d.premium && <a className="btn" href="/premium">30 scans par semaine avec Premium</a>}
           <a className="btn btn-ghost" href="/">Chercher dans les fiches</a>
         </div>
       </Shell>
@@ -151,7 +151,7 @@ export default function Scanner() {
       <div className="head">
         <div className="head-row">
           <h1 style={{ margin: 0, fontSize: 24 }}>Scanner</h1>
-          {q && <span className="quota">{`${q.max - q.restant} scan${q.max - q.restant > 1 ? "s" : ""} sur ${q.max} · ${d.premium ? "24 h" : "36 h"}`}</span>}
+          {q && <span className="quota">{`${q.max - q.restant} scan${q.max - q.restant > 1 ? "s" : ""} sur ${q.max} · 7 jours`}</span>}
         </div>
         <div className="alert alert-danger" role="note">
           <div>

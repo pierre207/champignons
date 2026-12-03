@@ -10,7 +10,7 @@ const LIGNES: [string, string, string][] = [
   ["Prévisions de pousse", "2 jours", "5 jours"],
   ["Carte", `${RAYON_KM} km autour de soi`, "Toute la France"],
   ["Recherches de lieu", "1 / 6 h", "Illimitées"],
-  ["Scanner photo", "3 / 36 h", "30 / jour"],
+  ["Scanner photo", "3 / semaine", "30 / semaine"],
 ];
 
 export default function Premium() {
@@ -28,7 +28,7 @@ export default function Premium() {
         <div className="offre">
           <span className="mono" style={{ color: "var(--accent)" }}>Premium</span>
           <span className="offre-prix">{PRIX}<small> / an</small></span>
-          <span className="note">Soit environ 1,08 € par mois. Renouvellement annuel, résiliable à tout moment.</span>
+          <span className="note">Soit environ 1,33 € par mois. Renouvellement annuel, résiliable à tout moment.</span>
         </div>
         <table className="comparatif">
           <thead><tr><th scope="col"><span className="sr-only">Fonction</span></th><th scope="col">Gratuit</th><th scope="col" className="col-premium">Premium</th></tr></thead>

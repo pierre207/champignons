@@ -13,12 +13,12 @@ const K_PREMIUM = "lamelle-premium";
 const K_USAGE = "lamelle-usage-";
 const EVT = "lamelle-demo";
 
-export const PRIX = "12,99 €";
+export const PRIX = "15,99 €";
 export const RAYON_KM = 10;
 export const LIMITES = {
   recherche: { max: 1, fenetre: 6 * 3600_000, libelle: "1 recherche toutes les 6 h" },
-  scan: { max: 3, fenetre: 36 * 3600_000, libelle: "3 scans toutes les 36 h" },
-  scanPremium: { max: 30, fenetre: 24 * 3600_000, libelle: "30 scans par jour" },
+  scan: { max: 3, fenetre: 7 * 24 * 3600_000, libelle: "3 scans par semaine" },
+  scanPremium: { max: 30, fenetre: 7 * 24 * 3600_000, libelle: "30 scans par semaine" },
 } as const;
 export type Usage = keyof typeof LIMITES;
 
@@ -55,10 +55,11 @@ export const enregistrerProfil = (p: Profil) => ecrire(K_PROFIL, JSON.stringify(
 export const deconnecter = () => { ecrire(K_PROFIL, null); ecrire(K_PREMIUM, null); };
 export const passerPremium = (oui: boolean) => ecrire(K_PREMIUM, oui ? "1" : null);
 
-/** Temps restant lisible : « 5 h 12 », « 12 min ». */
+/** Temps restant lisible : « 3 j 4 h », « 5 h 12 », « 12 min ». */
 export function delai(ms: number) {
   const min = Math.max(1, Math.ceil(ms / 60_000));
   const h = Math.floor(min / 60);
+  if (h >= 24) return `${Math.floor(h / 24)} j ${h % 24} h`;
   return h ? `${h} h ${String(min % 60).padStart(2, "0")}` : `${min} min`;
 }
 

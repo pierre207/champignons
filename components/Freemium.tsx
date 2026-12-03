@@ -55,7 +55,7 @@ export function Paywall({ raison, prochain, onClose }: { raison: Raison; prochai
       ? "En gratuit, les prévisions couvrent aujourd'hui et demain. Avec Premium, tu vois les 5 jours pour choisir le meilleur moment."
     : raison === "zone"
       ? `En gratuit, la carte couvre ${RAYON_KM} km autour de toi. Avec Premium, elle s'ouvre partout en France.`
-      : `Tes scans gratuits sont utilisés${attente ? `, ils reviennent dans ${attente}` : ""}. Avec Premium, tu scannes jusqu'à 30 fois par jour.`;
+      : `Tes scans gratuits sont utilisés${attente ? `, ils reviennent dans ${attente}` : ""}. Avec Premium, tu scannes jusqu'à 30 fois par semaine.`;
   return (
     <div className="pw-fond" onClick={onClose}>
       <div className="pw" role="dialog" aria-modal="true" aria-labelledby="pw-titre" onClick={(e) => e.stopPropagation()}>
@@ -69,7 +69,7 @@ export function Paywall({ raison, prochain, onClose }: { raison: Raison; prochai
         <p className="pw-texte">{intro}</p>
         <ul className="pw-liste">
           <li><Coche />Recherches de lieu illimitées, toute la France</li>
-          <li><Coche />Scanner photo jusqu&apos;à 30 fois par jour</li>
+          <li><Coche />Scanner photo jusqu&apos;à 30 fois par semaine</li>
           <li><Coche />Prévisions de pousse sur 5 jours</li>
           <li><Coche />Fiches et quiz restent gratuits</li>
         </ul>
