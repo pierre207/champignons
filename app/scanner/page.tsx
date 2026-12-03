@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Shell from "@/components/Shell";
 import { CATS, especes, type Espece } from "@/data";
 import { urlFiche } from "@/lib/seo";
@@ -78,7 +78,37 @@ function Ligne({ e }: { e: Espece }) {
   );
 }
 
+// Accès provisoire par code, le temps de brancher la clé Google (pas une vraie protection : le code est visible dans le JavaScript)
+const CODE = "666";
+const CLE_ACCES = "lamelle-scanner";
+
+function Acces({ onOk }: { onOk: () => void }) {
+  const [code, setCode] = useState("");
+  const [faux, setFaux] = useState(false);
+  return (
+    <form className="scan" onSubmit={(ev) => {
+      ev.preventDefault();
+      if (code.trim() === CODE) {
+        try { localStorage.setItem(CLE_ACCES, "1"); } catch {}
+        onOk();
+      } else setFaux(true);
+    }}>
+      <p className="note">Le scanner est en test. Saisissez le code d'accès pour l'essayer.</p>
+      <label className="search">
+        <span className="sr-only">Code d'accès</span>
+        <input type="password" inputMode="numeric" autoComplete="off" placeholder="Code d'accès" value={code} onChange={(ev) => { setCode(ev.target.value); setFaux(false); }} />
+      </label>
+      {faux && <p className="note" role="alert" style={{ color: "var(--danger)" }}>Code incorrect.</p>}
+      <button type="submit" className="btn">Entrer</button>
+    </form>
+  );
+}
+
 export default function Scanner() {
+  const [acces, setAcces] = useState<boolean | null>(null);
+  useEffect(() => {
+    try { setAcces(localStorage.getItem(CLE_ACCES) === "1"); } catch { setAcces(false); }
+  }, []);
   const [apercu, setApercu] = useState<string | null>(null);
   const [etat, setEtat] = useState<"attente" | "analyse" | "fini" | "erreur">("attente");
   const [erreur, setErreur] = useState("");
@@ -108,6 +138,15 @@ export default function Scanner() {
 
   const resultat = rep ? rapprocher(rep) : null;
   const vu = rep ? [...rep.devinette, ...rep.entites.slice(0, 6).map((e) => e.texte)] : [];
+
+  if (acces !== true) {
+    return (
+      <Shell tab="scanner">
+        <div className="head"><h1 style={{ margin: 0, fontSize: 24 }}>Scanner</h1></div>
+        {acces === false && <Acces onOk={() => setAcces(true)} />}
+      </Shell>
+    );
+  }
 
   return (
     <Shell tab="scanner">
