@@ -27,12 +27,13 @@ export function AccesDemo({ texte = "Cette partie est en test. Saisissez le code
   );
 }
 
-export type Raison = "recherche" | "zone" | "scan";
+export type Raison = "recherche" | "zone" | "scan" | "previsions";
 
 const TITRES: Record<Raison, string> = {
   recherche: "Cherche tes coins partout en France",
   zone: "Toute la carte de France avec Premium",
   scan: "Scanne sans attendre",
+  previsions: "Prépare ta sortie du week-end",
 };
 
 /** Fenêtre Premium, affichée quand une limite gratuite est atteinte. */
@@ -46,9 +47,12 @@ export function Paywall({ raison, prochain, onClose }: { raison: Raison; prochai
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, []);
+  const d = useDemo();
   const attente = prochain ? delai(prochain - Date.now()) : "";
   const intro = raison === "recherche"
     ? `Tu as utilisé ta recherche gratuite${attente ? `, la prochaine revient dans ${attente}` : ""}. Avec Premium, la carte s'ouvre où tu veux, sans limite.`
+    : raison === "previsions"
+      ? "En gratuit, les prévisions couvrent aujourd'hui et demain. Avec Premium, tu vois les 5 jours pour choisir le meilleur moment."
     : raison === "zone"
       ? `En gratuit, la carte couvre ${RAYON_KM} km autour de toi. Avec Premium, elle s'ouvre partout en France.`
       : `Tes scans gratuits sont utilisés${attente ? `, ils reviennent dans ${attente}` : ""}. Avec Premium, tu scannes jusqu'à 30 fois par jour.`;
@@ -56,7 +60,7 @@ export function Paywall({ raison, prochain, onClose }: { raison: Raison; prochai
     <div className="pw-fond" onClick={onClose}>
       <div className="pw" role="dialog" aria-modal="true" aria-labelledby="pw-titre" onClick={(e) => e.stopPropagation()}>
         <div className="pw-haut">
-          <span className="mono" style={{ color: "var(--accent)" }}>{raison === "zone" ? `GRATUIT · ${RAYON_KM} KM AUTOUR DE TOI` : attente ? `PROCHAIN ESSAI DANS ${attente.toUpperCase()}` : "LIMITE GRATUITE ATTEINTE"}</span>
+          <span className="mono" style={{ color: "var(--accent)" }}>{raison === "previsions" ? "GRATUIT · 2 JOURS DE PRÉVISIONS" : raison === "zone" ? `GRATUIT · ${RAYON_KM} KM AUTOUR DE TOI` : attente ? `PROCHAIN ESSAI DANS ${attente.toUpperCase()}` : "LIMITE GRATUITE ATTEINTE"}</span>
           <button ref={fermer} type="button" className="icon-btn" aria-label="Fermer" onClick={onClose} style={{ marginRight: -10, background: "transparent", border: 0, color: "var(--muted)", cursor: "pointer" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
@@ -66,10 +70,11 @@ export function Paywall({ raison, prochain, onClose }: { raison: Raison; prochai
         <ul className="pw-liste">
           <li><Coche />Recherches de lieu illimitées, toute la France</li>
           <li><Coche />Scanner photo jusqu&apos;à 30 fois par jour</li>
-          <li><Coche />Fiches, quiz et prévisions restent gratuits</li>
+          <li><Coche />Prévisions de pousse sur 5 jours</li>
+          <li><Coche />Fiches et quiz restent gratuits</li>
         </ul>
         <div className="pw-prix"><span>Premium</span><strong>{PRIX}<small> / an</small></strong></div>
-        <a className="btn" href="/compte">Créer mon compte et passer Premium</a>
+        {d?.profil ? <a className="btn" href="/premium">Passer Premium</a> : <a className="btn" href="/compte">Créer mon compte et passer Premium</a>}
         <a className="btn btn-ghost" href="/premium">Voir les formules</a>
         <button type="button" className="pw-plus-tard" onClick={onClose}>Plus tard</button>
       </div>

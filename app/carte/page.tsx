@@ -25,6 +25,7 @@ const CREDITS = "BD Forêt V2 © IGN · Météo Open-Meteo";
 type Etat = "chargement" | "pret" | "erreur";
 
 const JOURS = 5;
+const JOURS_GRATUITS = 2; // freemium : aujourd'hui et demain
 const ETIQUETTES = ["Très défavorable", "Défavorable", "Moyen", "Favorable", "Très favorable"];
 const palier = (v: number) => (v < 25 ? 0 : v < 40 ? 1 : v < 60 ? 2 : v < 80 ? 3 : 4);
 const couleurIndice = (v: number) => (v < 25 ? "#4A3F27" : v < 45 ? "#a06e2a" : v < 75 ? "#c98a32" : "#f2a33a");
@@ -173,6 +174,7 @@ export default function Carte() {
     return () => clearInterval(t);
   }, [limite]);
   const qr = limite ? quota("recherche") : null;
+  useEffect(() => { if (limite && jour >= JOURS_GRATUITS) setJour(0); }, [limite, jour]);
 
   // Départements visibles
   useEffect(() => {
@@ -309,7 +311,9 @@ export default function Carte() {
   const colonnes = ici ? ici.dates.map((_, j) => (espSel && choisie ? choisie.vals[j] : Math.max(...ici.liste.map((l) => l.vals[j])))) : [];
   const valeur = colonnes[jour] ?? 0;
   const detail = ici && choisie && centre ? detailEn(ici.m, ici.m.today + jour, choisie.p, choisie.e, centre.lon, centre.lat) : null;
-  const meilleurJour = colonnes.length ? colonnes.indexOf(Math.max(...colonnes)) : -1;
+  // Freemium : seuls aujourd'hui et demain sont visibles ; le reste ouvre la fenêtre Premium
+  const visibles = limite ? colonnes.slice(0, JOURS_GRATUITS) : colonnes;
+  const meilleurJour = visibles.length ? visibles.indexOf(Math.max(...visibles)) : -1;
 
   const m = ici?.m;
   const maj = m ? new Date(m.updated).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
@@ -384,7 +388,7 @@ export default function Carte() {
               <div>
                 <span className={`etiq etiq-${palier(valeur)}`}>{ETIQUETTES[palier(valeur)]}</span>
                 {choisie && <p className="fort">{espSel ? `Espèce affichée : ${choisie.e.fr.toLowerCase()}.` : `Meilleure espèce du groupe ici : ${choisie.e.fr.toLowerCase()}.`}</p>}
-                {detail && <p>{phrase(detail.notes, colonnes, jour, ici!.dates)}</p>}
+                {detail && <p>{phrase(detail.notes, visibles, jour, ici!.dates)}</p>}
               </div>
             </div>
 
@@ -392,7 +396,15 @@ export default function Carte() {
               <div className="sec">
                 <h3>{colonnes.length} prochains jours</h3>
                 <div className="jours" role="group" aria-label="Jour affiché sur la carte">
-                  {colonnes.map((v, j) => (
+                  {colonnes.map((v, j) => limite && j >= JOURS_GRATUITS ? (
+                    <button key={j} type="button" className="jour verrou" aria-label={`${jourCourt(ici!.dates[j])} ${dateCourte(ici!.dates[j])} : prévision réservée à Premium`} onClick={() => setPaywall("previsions")}>
+                      <b>{jourCourt(ici!.dates[j])}</b>
+                      <span>{dateCourte(ici!.dates[j])}</span>
+                      <span className="col cadenas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+                      <em>?</em>
+                      <small>Premium</small>
+                    </button>
+                  ) : (
                     <button key={j} type="button" className={`jour${j === jour ? " sel" : ""}${j === meilleurJour && j !== jour ? " best" : ""}`}
                       aria-pressed={j === jour} onClick={() => setJour(j)}>
                       <b>{j === 0 ? "Auj." : jourCourt(ici!.dates[j])}</b>

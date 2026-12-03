@@ -7,7 +7,7 @@ import { PRIX, RAYON_KM, passerPremium, useDemo } from "@/lib/demo";
 const LIGNES: [string, string, string][] = [
   ["Fiches espèces", "Oui", "Oui"],
   ["Quiz", "Oui", "Oui"],
-  ["Prévisions de pousse", "Oui", "Oui"],
+  ["Prévisions de pousse", "2 jours", "5 jours"],
   ["Carte", `${RAYON_KM} km autour de soi`, "Toute la France"],
   ["Recherches de lieu", "1 / 6 h", "Illimitées"],
   ["Scanner photo", "3 / 36 h", "30 / jour"],
@@ -34,6 +34,7 @@ export default function Premium() {
           <thead><tr><th scope="col"><span className="sr-only">Fonction</span></th><th scope="col">Gratuit</th><th scope="col" className="col-premium">Premium</th></tr></thead>
           <tbody>{LIGNES.map(([a, g, p]) => <tr key={a}><th scope="row">{a}</th><td>{g}</td><td>{p}</td></tr>)}</tbody>
         </table>
+        <p className="note">Au-delà de 3 jours, les prévisions météo sont moins fiables : l&apos;indice des derniers jours est une tendance.</p>
         {d.premium ? (
           <>
             <p className="note" role="status" style={{ color: "var(--ok)" }}>Premium est actif sur cet appareil.</p>

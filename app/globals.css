@@ -330,3 +330,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.1; }
 .limite-rond span { font-family: var(--mono); font-size: 24px; }
 .limite-rond small { font-size: 12px; color: var(--muted); }
 .map-wrap.libre .maplibregl-ctrl-top-right { top: 100px; }
+.jour.verrou { border-style: dashed; color: var(--muted); }
+.jour.verrou em { color: var(--faint); }
+.jour.verrou small { color: var(--accent-text); }
+.jour .cadenas { align-items: center; justify-content: center; color: var(--muted); }
